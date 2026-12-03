@@ -11,13 +11,12 @@ import { useClinic } from '../../context/ClinicContext';
 const CURRENT_YEAR = new Date().getFullYear();
 
 export function Footer() {
-  const { clinicInfo, subscribeNewsletter, resetDemoData } = useClinic();
+  const { clinicInfo, subscribeNewsletter } = useClinic();
   const [email, setEmail] = useState('');
   const [toast, setToast] = useState<{
     type: 'success' | 'error';
     text: string;
   } | null>(null);
-  const [resetToast, setResetToast] = useState(false);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -30,12 +29,6 @@ export function Footer() {
       setEmail('');
     }
     window.setTimeout(() => setToast(null), 4000);
-  };
-
-  const handleReset = () => {
-    resetDemoData();
-    setResetToast(true);
-    window.setTimeout(() => setResetToast(false), 3000);
   };
 
   return (
@@ -110,14 +103,15 @@ export function Footer() {
         <div className="flex items-center justify-between border-t border-brand-border pt-3">
           <button
             type="button"
-            onClick={handleReset}
-            className="inline-flex items-center gap-1.5 rounded-full border border-brand-border bg-brand-surface px-3 py-1.5 text-[10px] font-bold text-brand-navy transition hover:border-brand-teal"
+            disabled
+            aria-disabled="true"
+            className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-full border border-brand-border bg-brand-surface px-3 py-1.5 text-[10px] font-bold text-brand-muted opacity-50"
           >
-            <RotateCcw className="h-3 w-3 text-brand-teal" />
+            <RotateCcw className="h-3 w-3" />
             Reset Demo Data
           </button>
           <span className="text-[10px] text-brand-muted">
-            {resetToast ? 'Restored!' : `© ${CURRENT_YEAR} ${clinicInfo.name}`}
+            © {CURRENT_YEAR} {clinicInfo.name}
           </span>
         </div>
       </div>

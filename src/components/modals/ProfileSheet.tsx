@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   Award,
   Calendar,
@@ -31,10 +30,7 @@ export function ProfileSheet({
     closeProfileModal,
     openBookingModal,
     openIntakeModal,
-    resetDemoData,
   } = useClinic();
-
-  const [resetDone, setResetDone] = useState(false);
 
   if (!isProfileOpen) return null;
 
@@ -44,12 +40,6 @@ export function ProfileSheet({
   const completedIntakeCount = appointments.filter(
     (a) => a.status === 'Intake Completed' || Boolean(a.intakeForm)
   ).length;
-
-  const handleReset = () => {
-    resetDemoData();
-    setResetDone(true);
-    window.setTimeout(() => setResetDone(false), 2500);
-  };
 
   return (
     <div
@@ -296,17 +286,13 @@ export function ProfileSheet({
           <div className="flex items-center justify-between pt-1">
             <button
               type="button"
-              onClick={handleReset}
-              className="inline-flex items-center gap-1.5 rounded-full border border-brand-border bg-white px-3.5 py-2 text-[11px] font-bold text-brand-navy transition hover:border-brand-teal"
+              disabled
+              aria-disabled="true"
+              className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-full border border-brand-border bg-white px-3.5 py-2 text-[11px] font-bold text-brand-muted opacity-50"
             >
-              <RotateCcw className="h-3.5 w-3.5 text-brand-teal" />
+              <RotateCcw className="h-3.5 w-3.5" />
               Reset Demo Data
             </button>
-            {resetDone && (
-              <span className="text-[11px] font-bold text-[#15803D]">
-                Restored!
-              </span>
-            )}
           </div>
         </div>
       </div>
